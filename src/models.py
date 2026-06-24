@@ -9,19 +9,25 @@ class PlinkoPascal_ProbabilityModule():
         self.__slot_cases = [binomial_coeficient(self.__n, k) for k in range(self.__n + 1)]
         self.__probabilities = [i / self.__total_cases for i in self.__slot_cases]
         self.__rates = []
+        for i in range(self.__n + 1):
+            self.__rates.append(1.0)
 
     def add_rate_by_slot(self, slot: int, rate: float) -> None:
-        if not self.rates:
-            for i in range(self.__n):
-                self.__rates.append(1.0)
-
-        if slot not in range(1, self.__n + 1) or rate < 0:
+        if slot not in range(1, self.__n + 2) or rate < 0:
             return
         
-        self.__rates[slot + 1] = rate
+        self.__rates[slot - 1] = rate
 
     def __str__(self) -> str:
-        return f'n: {self.__n}\ntotal: {self.__total_cases}, cases: {self.__slot_cases},\nprobabilities: {self.__probabilities}\nrates: {self.__rates}'
+        return f'n: {self.__n}\ntotal: {self.__total_cases}, cases: {self.__slot_cases},\nprobabilities: {self.__probabilities}\nrates: {self.__rates}\naverage rate: {self.average_rate_rentability}'
+    
+    @property
+    def average_rate_rentability(self) -> float:
+        average = 0
+        for index, cases in enumerate(self.__slot_cases):
+            average += self.__rates[index] * cases
+
+        return average / self.__total_cases
     
     @property
     def total_cases(self) -> int:
@@ -57,7 +63,12 @@ class PlinkoPascal_ProbabilityModule():
     def rates(self, rates: list[float]) -> None:
         self.__rates = rates
 
-a = PlinkoPascal_ProbabilityModule(0)
-for i in range(1, 8):
-    a.n = i
-    print(a)
+a = PlinkoPascal_ProbabilityModule(9)
+print(a)
+for i in range(1, 11):
+    rates = {1: 10.0, 2: 3.0, 3: 1.5, 4: 0.5, 5: 0.2, 6: 0.2, 7: 0.5, 8: 1.5, 9: 3.0, 10: 10.0}
+    rate = rates[i]
+
+    a.add_rate_by_slot(i, rate)
+
+print(a)
