@@ -1,7 +1,11 @@
 from src.models import PlinkoPascal_ProbabilityModule
 from math import floor
 
-print('Mensagem de boas vindas aqui...')
+print('+----------------------------------------- Plinko-Math ----------------------------------------+')
+print('|          Defina os parâmetros usando os comandos 2 a 4, e visualize com o comando 1          |')
+print('|  Essa ferramenta tem como função calcular a estatística e rentabilidade por trás do plinko   |')
+print('|                 Basta inserir a quantidade de casas e suas respectivas taxas                 |')
+print('+----------------------------------------------------------------------------------------------+')
 module = None
 i = ''
 
