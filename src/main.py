@@ -40,28 +40,35 @@ while i != '0':
         print(probabilities + '\n' + lines + '\n' + rates)
 
     elif i == '2':
-        n = int(input('Insira o nṹmero de campos do Plinko: ').strip()) - 1
-
-        if module:
-            module.n = n
-        else:
-            module = PlinkoPascal_ProbabilityModule(n)
+        try:
+            n = int(input('Insira o nṹmero de campos do Plinko: ').strip()) - 1
+            if module:
+                module.n = n
+            else:
+                module = PlinkoPascal_ProbabilityModule(n)
+        except ValueError:
+            print('Insira um número.')
     elif i == '3':
         if not module:
             print('Defina a quantidade de campos antes')
             continue
-
-        module.add_rate_by_slot(int(input(f'Insira o número do campo, de 1 a {module.n + 1}: ').strip()), float(input('Insira a taxa, >= 0: ').strip()))
+        
+        try:
+            module.add_rate_by_slot(int(input(f'Insira o número do campo, de 1 a {module.n + 1}: ').strip()), float(input('Insira a taxa, >= 0: ').strip().replace(',', ',')))
+        except ValueError:
+            print('Insira um número.')
     elif i == '4':
         if not module:
             print('Defina a quantidade de campos antes')
             continue
 
-        l = []
-        for i in range(module.n + 1):
-            l.append(float(input(f'Insira a taxa do campo {i + 1}: ').strip()))
+        try:
+            l = []
+            for i in range(module.n + 1):
+                l.append(float(input(f'Insira a taxa do campo {i + 1}: ').strip().replace(',', '.')))
 
-        module.rates = l
-
+            module.rates = l
+        except ValueError:
+            print('Insira um número')
     else:
         pass
