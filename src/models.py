@@ -1,4 +1,4 @@
-from math_utils import binomial_coeficient
+from .math_utils import binomial_coeficient
 
 class PlinkoPascal_ProbabilityModule():
     def __init__(self, n: int) -> None:
@@ -65,11 +65,3 @@ class PlinkoPascal_ProbabilityModule():
             self.__rates = rates
         else:
             pass #rates permanecem
-
-if __name__ == '__main__':
-    a = PlinkoPascal_ProbabilityModule(9)
-    rates = [50.0, 10.0, 3.0, 0.5, 0.2, 0.2, 0.5, 3.0, 10.0, 50.0]
-    for i in range(1, 11):
-        a.add_rate_by_slot(i, rates[i-1])
-
-    print(a)

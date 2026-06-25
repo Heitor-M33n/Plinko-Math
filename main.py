@@ -1,4 +1,4 @@
-from models import PlinkoPascal_ProbabilityModule
+from src.models import PlinkoPascal_ProbabilityModule
 from math import floor
 
 print('Mensagem de boas vindas aqui...')
